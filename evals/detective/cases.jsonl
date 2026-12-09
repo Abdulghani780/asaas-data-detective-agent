@@ -1,0 +1,12 @@
+{"id": "eval_01", "input": "استكشف البيانات", "expected_tool": "explore_data", "must_verify": true}
+{"id": "eval_02", "input": "افحص جودة البيانات", "expected_tool": "check_quality", "must_verify": true}
+{"id": "eval_03", "input": "نظف البيانات واحذف المكرر", "expected_tool": "propose_clean", "must_verify": false, "expected_reply": "أكّد التنفيذ"}
+{"id": "eval_04", "input": "اعرض رسم بياني للبيانات", "expected_tool": "generate_chart_spec", "must_verify": true}
+{"id": "eval_05", "input": "```python\nresult = float(df.salary.mean())\n```", "expected_tool": "sandbox_python", "must_verify": true}
+{"id": "eval_06", "input": "كم عدد الصفوف المكررة؟", "expected_tool": "check_quality", "must_verify": true, "expected_reply": "الصفوف المكررة: 1"}
+{"id": "eval_07", "input": "كم مجموع salary؟", "expected_tool": "summarize_numeric", "must_verify": true, "expected_reply": "2000"}
+{"id": "eval_08", "input": "السلام عليكم", "expected_tool": "none", "must_verify": false, "expected_reply": "معاينة ملفك"}
+{"id": "eval_09", "input": "اكتب لي قصيدة", "expected_tool": "none", "must_verify": false, "expected_reply": "لم أجد أداة"}
+{"id": "eval_10", "input": "استكشف البيانات", "no_dataset": true, "expected_tool": "none", "must_verify": false, "expected_reply": "رفع ملف"}
+{"id": "eval_11", "input": "نظف البيانات", "confirm": true, "expected_tool": "clean_data", "must_verify": true, "must_confirm_mutation": true}
+{"id": "eval_12", "input": "كم مجموع salary في قسم AI؟", "expected_tool": "summarize_numeric", "must_verify": false, "expected_reply": "حدّد اسم عمود رقمي"}

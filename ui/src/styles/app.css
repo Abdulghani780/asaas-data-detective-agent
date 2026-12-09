@@ -1,0 +1,598 @@
+/* Hallmark · v2.0.0 · genre: modern-minimal · scope: app · redesign: polish · built: asaas-ui */
+/* Critique: layered on asaas-ui tokens + luxe.css; added ASAAS Seal, StarDivider, footer, and active/focus-visible states. */
+/* Data Detective Agent — site styles layered on the asaas-ui kit.
+   All colours, type, radii and motion come from kit tokens
+   (asaas-ui/styles/tokens.css + luxe.css). Logical properties only,
+   so the layout mirrors automatically under dir="ltr". */
+
+:root {
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --ink-1: var(--text);
+  --ink-2: var(--text-2);
+  --ink-3: var(--text-3);
+  --line: var(--hairline);
+  --gold-deep: var(--accent);
+  --surface-2: var(--glass-inset);
+  --chart-1: #ba9555;
+  --chart-2: #0ea5a4;
+  --chart-3: #0284c7;
+  --chart-4: #f59e0b;
+  --chart-5: #10b981;
+  --chart-6: #5b4c7a;
+  --chart-7: #a84239;
+  --chart-8: #524b43;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { overflow-x: clip; }
+
+html { scroll-padding-block-start: 96px; }
+
+body {
+  min-block-size: 100dvh;
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink-1);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, p, dl, dd, figure, figcaption { margin: 0; }
+
+h1, h2, h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+h2 { font-size: 19px; }
+h3 { font-size: 17px; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-wrap: pretty; }
+
+/* ───────── page head ───────── */
+
+.page-head { margin-block-end: var(--space-6); }
+.page-head__intro { min-width: 0; }
+.page-head__intro .t-lead { margin-block-start: var(--space-2); }
+
+/* ───────── workspace grid: phone first, one column until 1080px ───────── */
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 344px) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.workspace-main {
+  display: grid;
+  /* A single minmax(0, 1fr) column keeps wide table/chart content from
+     stretching the track past the viewport; children still need
+     min-width: 0 so their own min-content cannot push them wider. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.workspace-main > * { min-width: 0; }
+
+/* ───────── dataset panel (sidebar) ───────── */
+
+.dataset-panel {
+  padding: var(--space-5);
+  min-width: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.dataset-panel > section:first-child { display: grid; gap: var(--space-4); align-content: start; }
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.file-picker { cursor: pointer; }
+.file-picker .input { cursor: pointer; }
+.file-picker__text {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.input-affix__icon { color: var(--ink-3); }
+.file-picker .input-affix__icon {
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+/* Stronger than the kit's dir-scoped .input-affix padding so the file
+   icon (inline-start) and the browse suffix (inline-end) both fit. */
+html[dir] .file-picker .input {
+  padding-inline-start: 44px;
+  padding-inline-end: 76px;
+}
+
+.dataset-status {
+  margin-block-start: var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.dataset-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-block-start: var(--space-3);
+}
+.dataset-figures dd { margin: 0; }
+
+.side-section {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--line);
+}
+
+.tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.tools-grid .btn {
+  white-space: nowrap;
+  font-size: 0.875rem;
+  padding-inline: var(--space-3);
+}
+
+.undo-btn { inline-size: 100%; }
+
+.exports-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.exports-row .btn { white-space: normal; }
+
+/* ───────── provider settings ───────── */
+
+.provider { margin-block-start: var(--space-2); padding: var(--space-4); }
+.provider__summary {
+  cursor: pointer;
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  list-style-position: inside;
+}
+.provider__status { margin-block-start: var(--space-3); overflow-wrap: anywhere; }
+.provider__privacy { margin-block-start: var(--space-2); }
+.provider__form { margin-block-start: var(--space-4); }
+.provider__form [dir='ltr'] { text-align: end; }
+
+/* ───────── evidence panel ───────── */
+
+.evidence__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  min-block-size: 60px;
+  border-block-end: 1px solid var(--line);
+}
+
+.view-controls { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.view-controls .btn { white-space: nowrap; }
+
+.evidence-loading { display: grid; gap: var(--space-3); padding: var(--space-4); color: var(--ink-2); }
+
+/* The table sits flush under the panel header, so only the block-end
+   corners keep the card radius. Logical properties keep this correct
+   under dir="ltr" too. */
+.evidence__table {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--radius-lg);
+  border-end-end-radius: var(--radius-lg);
+}
+.cell-empty { color: var(--ink-3); }
+
+.chart { padding: var(--space-4); }
+.chart__caption { margin-block-end: var(--space-4); overflow-wrap: anywhere; }
+.chart-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.chart-bars li {
+  display: grid;
+  grid-template-columns: minmax(56px, 1fr) minmax(48px, 3fr) minmax(48px, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: 36px;
+  font-size: 14px;
+}
+.chart-label { overflow-wrap: anywhere; color: var(--ink-2); }
+.chart-value { text-align: end; overflow-wrap: anywhere; color: var(--ink-1); font-weight: 600; }
+.chart-track { position: relative; block-size: 16px; background: var(--surface-2); border-radius: 8px; }
+.chart-zero, .chart-fill { position: absolute; inset-block: 2px; }
+.chart-zero { border-inline-start: 1px solid var(--ink-4); }
+.chart-fill { background: var(--chart-in); border-radius: 6px; }
+
+.evidence-empty {
+  min-block-size: 240px;
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: center;
+  color: var(--ink-2);
+}
+.evidence-empty__icon {
+  box-sizing: content-box;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  color: var(--gold-deep);
+}
+.evidence-empty__icon svg { inline-size: 48px; block-size: 48px; }
+.evidence-empty__title { font-size: 17px; font-weight: 600; color: var(--ink-1); }
+
+/* ───────── chat panel ───────── */
+
+.chat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-4) var(--space-5);
+  border-block-end: 1px solid var(--line);
+}
+.chat__title { display: flex; align-items: center; gap: var(--space-3); }
+
+.chat__log {
+  min-block-size: 100px;
+  max-block-size: 360px;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+.chat__empty { color: var(--ink-2); }
+
+.chat__msg {
+  max-inline-size: 100%;
+  border-inline-start: 2px solid var(--line);
+  padding-inline: var(--space-3);
+}
+.chat__msg--user {
+  justify-self: start;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  border: none;
+}
+.chat__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-1);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.chat__evidence { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--gold-deep); }
+.chat__evidence--failed { color: var(--err); }
+.chat__evidence svg { inline-size: 16px; block-size: 16px; }
+.chat__text { white-space: pre-wrap; overflow-wrap: anywhere; text-align: start; font-size: 15px; }
+.chat__working { color: var(--ink-2); }
+
+.chat__composer {
+  display: grid;
+  gap: var(--space-3);
+  border-block-start: 1px solid var(--line);
+  padding: var(--space-4) var(--space-5);
+}
+.chat__row { display: grid; align-items: end; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); }
+.chat__row textarea { resize: vertical; }
+.chat__row textarea:disabled { background: var(--surface-2); cursor: not-allowed; }
+.chat__send { min-inline-size: 76px; }
+
+/* ───────── error boundary ───────── */
+
+.boundary { padding-block: var(--space-8); }
+
+/* ───────── breakpoints: kit values only (640 / 900 / 1080) ───────── */
+
+@media (max-width: 1080px) {
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+}
+
+@media (max-width: 900px) {
+  .page-head { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+  .dataset-panel { padding: var(--space-4); }
+}
+
+@media (max-width: 640px) {
+  .page-head { align-items: start; margin-block-end: var(--space-4); }
+  .page-head h1 { font-size: 28px; }
+  .dataset-panel { padding: var(--space-3); gap: var(--space-4); }
+  .tools-grid { grid-template-columns: 1fr; }
+  .exports-row { flex-direction: column; }
+  .exports-row .btn { inline-size: 100%; text-align: center; }
+  .evidence__head { padding-inline: var(--space-3); gap: var(--space-2); }
+  .evidence__head h2 { font-size: 17px; }
+  .view-controls .btn { padding-inline: var(--space-2); }
+  .chat__head, .chat__composer { padding-inline: var(--space-3); }
+  .chat__send { min-inline-size: 60px; }
+
+  /* Keep wide content (tables, charts) scrollable inside its own wrap,
+     never the page. */
+  .workspace-main, .chart, .chart-bars li { min-width: 0; }
+  .chart-label, .chart-value, .chart-track { min-width: 0; }
+}
+
+.dd-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand-sub {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ───────── modern infographic donut & column chart ───────── */
+
+.chart-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+.chart-mode-pills {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.infographic-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.infographic-col {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.infographic-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--glass-tint-strong);
+  border: 1px solid var(--hairline);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+  cursor: pointer;
+  text-align: start;
+  inline-size: 100%;
+}
+
+.infographic-pill:hover,
+.infographic-pill[data-active="true"] {
+  border-color: var(--pill-color, var(--accent));
+  transform: translateY(-1px);
+}
+
+.infographic-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.infographic-pill:active {
+  transform: scale(0.98);
+}
+
+.infographic-num {
+  flex-shrink: 0;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--on-accent);
+  font-weight: 700;
+  font-size: 0.875rem;
+  background: var(--pill-color, var(--accent-fill));
+}
+
+.infographic-meta {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.infographic-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.infographic-val {
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.donut-wrap {
+  position: relative;
+  inline-size: 224px;
+  block-size: 224px;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+}
+
+.donut-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+}
+
+.donut-seg {
+  fill: none;
+  stroke-width: 24;
+  cursor: pointer;
+  transition: stroke-width 0.16s ease, opacity 0.16s ease;
+}
+
+.donut-seg[data-dim="true"] {
+  opacity: 0.35;
+}
+
+.donut-seg[data-active="true"] {
+  stroke-width: 28;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 52px;
+  border-radius: 50%;
+  background: var(--glass-tint-strong);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2);
+  pointer-events: none;
+}
+
+.donut-center__lbl {
+  font-size: 0.75rem;
+  color: var(--text-2);
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.donut-center__val {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.vcols-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+  min-block-size: 216px;
+  padding-block: var(--space-4) var(--space-2);
+}
+
+.vcol-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.vcol-track {
+  inline-size: 100%;
+  max-inline-size: 48px;
+  block-size: 152px;
+  border-radius: var(--radius-md);
+  background: var(--glass-inset);
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.vcol-bar {
+  inline-size: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--pill-color, var(--accent-fill));
+  transition: transform 0.2s ease;
+}
+
+.vcol-item:hover .vcol-bar {
+  transform: scaleY(1.03);
+}
+
+@media (max-width: 900px) {
+  .infographic-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infographic-pill,
+  .donut-seg,
+  .vcol-bar {
+    transition: none;
+  }
+}
+
+.dd-footer {
+  margin-block-start: var(--space-8);
+  padding-block: var(--space-4) 88px;
+  text-align: center;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.dd-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.dd-footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dd-footer a:active,
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

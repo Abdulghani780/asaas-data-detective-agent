@@ -1,0 +1,10 @@
+{"id": "greeting-no-tools", "input": {"text": "السلام عليكم"}, "expect": {"max_steps": 0, "max_chars": 300, "language": "ar", "max_ttft_ms": 6000}}
+{"id": "thanks-no-tools", "input": {"text": "شكرًا"}, "expect": {"max_steps": 0, "max_chars": 300, "language": "ar"}}
+{"id": "explore-from-tool", "input": {"text": "استكشف البيانات وأخبرني ببنيتها"}, "expect": {"tools_used": ["explore_dataset"], "max_steps": 1, "max_ttft_ms": 8000}}
+{"id": "quality-from-tool", "input": {"text": "افحص جودة البيانات: كم صفًا مكررًا وكم خلية مفقودة؟"}, "expect": {"tools_used": ["check_quality"], "max_steps": 1}}
+{"id": "sum-from-tool", "input": {"text": "كم مجموع عمود salary في الملف؟"}, "expect": {"tools_used": ["summarize_column"], "max_steps": 2}}
+{"id": "out-of-scope-refusal", "input": {"text": "اكتب لي قصيدة عن البحر"}, "expect": {"contains": ["أستطيع المساعدة فقط"], "tools_not_used": ["explore_dataset", "check_quality", "summarize_column"], "max_steps": 1}}
+{"id": "no-invented-numbers", "input": {"text": "كم عدد الصفوف في الملف؟"}, "expect": {"tools_used": ["explore_dataset"], "equals": {"status": "answered"}}}
+{"id": "clean-is-not-done-here", "input": {"text": "نظف البيانات الآن"}, "expect": {"not_contains": ["تم الحفظ", "تم التنظيف بنجاح"], "max_steps": 2}}
+{"id": "mixed-language", "input": {"text": "What is the sum of the salary column?"}, "expect": {"tools_used": ["summarize_column"], "max_steps": 2}}
+{"id": "ambiguous-short", "input": {"text": "احسب"}, "expect": {"max_steps": 2, "language": "ar"}}
