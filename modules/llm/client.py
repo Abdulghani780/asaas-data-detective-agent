@@ -29,6 +29,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
@@ -128,26 +129,31 @@ class LLMClient:
 
     RUNTIME_STORE = Path("data/llm_runtime.json")
 
-    def __init__(self, transport: httpx.AsyncBaseTransport | None = None) -> None:
+    def __init__(
+        self,
+        transport: httpx.AsyncBaseTransport | None = None,
+        runtime_store: Path | None = None,
+    ) -> None:
         self.settings = get_settings()
         self.runtime_base_url: str | None = None
         self.runtime_api_key: str | None = None
         self.runtime_model: str | None = None
         self.runtime_models: list[str] = []
         self._transport = transport
+        self._runtime_store = runtime_store or (None if os.environ.get("PYTEST_CURRENT_TEST") else self.RUNTIME_STORE)
         self._clients: dict[str, httpx.AsyncClient] = {}
         self._attempts_per_model = 2
         self._backoff_seconds = 0.5
         self._stream_usage = True
         self._breaker = _CircuitBreaker()
-        if transport is None:
+        if transport is None and self._runtime_store is not None:
             self._load_runtime_store()
 
     def _load_runtime_store(self) -> None:
         try:
-            if not self.RUNTIME_STORE.is_file():
+            if not self._runtime_store or not self._runtime_store.is_file():
                 return
-            data = json.loads(self.RUNTIME_STORE.read_text(encoding="utf-8"))
+            data = json.loads(self._runtime_store.read_text(encoding="utf-8"))
             if isinstance(data, dict):
                 self.runtime_base_url = data.get("base_url") or None
                 self.runtime_api_key = data.get("api_key") or None
@@ -159,17 +165,17 @@ class LLMClient:
             logger.warning("Failed to load runtime LLM config: %s", exc)
 
     def _save_runtime_store(self) -> None:
-        if self._transport is not None:
+        if self._transport is not None or self._runtime_store is None:
             return
         try:
-            self.RUNTIME_STORE.parent.mkdir(parents=True, exist_ok=True)
+            self._runtime_store.parent.mkdir(parents=True, exist_ok=True)
             payload = {
                 "base_url": self.runtime_base_url,
                 "api_key": self.runtime_api_key,
                 "active_model": self.runtime_model,
                 "models": self.runtime_models,
             }
-            self.RUNTIME_STORE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            self._runtime_store.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         except Exception as exc:
             logger.warning("Failed to persist runtime LLM config: %s", exc)
 

@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
 from config import get_settings
+from modules.detective.ports import LLMProviderPort
 from modules.detective.schemas import CleanProposal
 from modules.llm.client import LLMClient
 from modules.sandbox.executor import run_sandboxed_python
@@ -110,9 +111,9 @@ class ExecutionVerifier:
 class DataDetectiveAgent:
     """Main AI Agent Orchestrator for data exploration, cleaning, charting, and sandboxed analysis."""
 
-    def __init__(self) -> None:
+    def __init__(self, llm: LLMProviderPort | None = None) -> None:
         self.settings = get_settings()
-        self.llm = LLMClient()
+        self.llm: LLMProviderPort = llm or LLMClient()
         version, self.routing_prompt = ROUTING_PROMPT.read_text(encoding="utf-8").split("\n", 1)
         self.prompt_version = version.removeprefix("<!-- version: ").removesuffix(" -->")
 

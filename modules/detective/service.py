@@ -29,7 +29,8 @@ from modules.detective.repository import DetectiveRepository
 from modules.detective.schemas import CleanProposal
 from modules.llm.client import LLMError, UNAVAILABLE
 from modules.llm.prompts import load_prompt
-from modules.tools.data_engine import explore_data, export_report, load_df, save_df
+from modules.tools.data_engine import explore_data, load_df, save_df
+from modules.tools.report_exporter import export_report
 
 logger = logging.getLogger(__name__)
 
